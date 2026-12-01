@@ -1,7 +1,22 @@
 # NyayaLens
 
 **Explainable multilingual legal meaning preservation workbench** for English and Hindi legal text. This is a research prototype, not legal advice.
+## Project Screenshots
 
+### Dashboard
+![NyayaLens Dashboard](screenshots/dashboard.png)
+
+### Legal Comparison
+![Legal Comparison](screenshots/LegalComparison.png)
+
+### Document Analysis
+![Document Analysis](screenshots/Document%20Analysis.png)
+
+### Dataset Management
+![Dataset Management](screenshots/Dataset%20Management.png)
+
+### Human Annotation
+![Human Annotation](screenshots/Human%20Annotation.png)
 ## Current research status
 
 NyayaLens preserves its SQLAlchemy/FastAPI architecture, PostgreSQL/pgvector migrations, signed bearer authentication, annotation and experiment APIs, and responsive website. The comparison workbench accepts English and Hindi, loads ten provenance-linked historical pilot examples, can generate a clearly labeled phrase-demo candidate when no hosted provider is configured, and displays `PASS`, `FAIL`, or `NEEDS HUMAN REVIEW` from heuristic checks. Demo mode is not model inference or legal validation.
@@ -29,7 +44,7 @@ Keep that terminal open. Sign in using the local demo researcher account supplie
 The separate reviewer tool edits verification fields in the existing CSV without changing original clauses or hashes. Current audit: **300 records** (150 English / 150 Hindi), **32 candidates available and awaiting review**, **268 candidates not generated**, **300 PENDING**, and **0 human-verified candidates**. Missing candidates are labeled **“Candidate Not Generated — Meaning Preservation Not Assessed”**. The CSV retains **70 prior `NEEDS HUMAN REVIEW` decision fields** (32 rows with candidates and 38 without); all remain `PENDING` until a reviewer explicitly reviews the current candidate, so none count as completed decisions. Their comments, reviewer IDs, and timestamps are preserved as audit history. Launch the dashboard from a second terminal at the project root:
 
 ```sh
-cd .
+cd /Users/vasuberwal/NyayaLens
 backend/.venv/bin/python tools/human_review_dashboard.py
 ```
 
@@ -64,7 +79,7 @@ The local SQLite/Alembic setup provisions 300 numbered collection slots; these a
 Generate the Excel-compatible two-reviewer template (originals and hashes are checked; reviewer and adjudication fields remain blank):
 
 ```sh
-cd .
+cd /Users/vasuberwal/NyayaLens
 backend/.venv/bin/python -m ml.create_dual_reviewer_annotation_template
 ```
 
@@ -127,14 +142,14 @@ Local PDFs only; extraction does not fetch from the network. Review reuse terms 
 Run the resumable first batch and export the source-locked review report:
 
 ```sh
-cd .
+cd /Users/vasuberwal/NyayaLens
 python3 ml/process_candidate_batch.py --start 1 --size 100
 ```
 
 It writes `data/candidates/batches/batch_001_100_candidate_review.csv` and `.json`, plus `batch_001_100_new_candidate_import.csv` for newly generated rows that meet import metadata requirements. The processor never changes SQLite and only syncs already-existing candidates into the verification CSV while preserving reviewer fields. For Groq's direct connectivity probe, set the key and model in the launching shell:
 
 ```sh
-cd .
+cd /Users/vasuberwal/NyayaLens
 read -s "GROQ_API_KEY?Groq API key: "; export GROQ_API_KEY; printf '\n'
 export GROQ_MODEL='openai/gpt-oss-120b'
 python3 ml/groq_connectivity_test.py
