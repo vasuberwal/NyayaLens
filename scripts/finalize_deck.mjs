@@ -1,0 +1,6 @@
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const skill='/Users/vasuberwal/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations';
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const result=await finalizePresentation({workspaceDir:'/Users/vasuberwal/NyayaLens',candidatePath:'/Users/vasuberwal/NyayaLens/reports/deck_build/NyayaLens_project_draft.pptx',finalPath:'/Users/vasuberwal/NyayaLens/docs/PROJECT_PRESENTATION.pptx',pythonExecutable:'/Users/vasuberwal/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit'],explicitTotalSlideCount:12,requiredNativeTableOwnerSlides:[],requiredNativeChartOwnerSlides:[],fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:'/Users/vasuberwal/NyayaLens/reports/deck_build/validation.json'});
+console.log(JSON.stringify(result,null,2));

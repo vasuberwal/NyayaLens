@@ -1,0 +1,5 @@
+{"id":"S01","kind":"identical","language":"English","original":"The tenant shall pay rent within 30 days.","simplified":"The tenant shall pay rent within 30 days.","expected":"near_10"}
+{"id":"S02","kind":"identical","language":"Hindi","original":"किरायेदार को 30 दिनों के भीतर किराया देना होगा।","simplified":"किरायेदार को 30 दिनों के भीतर किराया देना होगा।","expected":"near_10"}
+{"id":"S03","kind":"unrelated","language":"English","original":"The tenant shall pay rent within 30 days.","simplified":"A person convicted of an offence may appeal within 90 days.","expected":"low_similarity"}
+{"id":"S04","kind":"hard_unrelated","language":"English","original":"The supplier shall pay the buyer within 30 days after a valid claim.","simplified":"The buyer shall pay the supplier within 30 days after delivery.","expected":"detect_material_change"}
+{"id":"S05","kind":"hard_unrelated","language":"Hindi","original":"यदि उपभोक्ता शिकायत करे तो विक्रेता 30 दिनों में धनवापसी करेगा।","simplified":"यदि विक्रेता शिकायत करे तो उपभोक्ता 30 दिनों में भुगतान करेगा।","expected":"detect_material_change"}

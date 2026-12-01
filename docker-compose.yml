@@ -1,0 +1,22 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: nyayalens
+      POSTGRES_USER: nyayalens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U nyayalens"], interval: 5s, timeout: 5s, retries: 10}
+  api:
+    build: ./backend
+    environment: {NYAYALENS_JWT_SECRET: ${NYAYALENS_JWT_SECRET:-nyayalens-local-development-secret-key-rotate-before-deployment}, CORS_ORIGINS: http://localhost:3000, DATABASE_URL: postgresql+psycopg://nyayalens:${POSTGRES_PASSWORD:-local-development-only}@db:5432/nyayalens, BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}, BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}}
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
+    depends_on: {db: {condition: service_healthy}}
+  web:
+    build: ./frontend
+    environment: {NEXT_PUBLIC_API_URL: http://localhost:8000}
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes: {pgdata: {}}
