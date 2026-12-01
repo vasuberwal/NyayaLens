@@ -17,7 +17,7 @@ The XLM-R training-readiness audit dated 1 December 2026 found **zero eligible a
 The local instance uses SQLite at `backend/data/nyayalens-dev.sqlite3`. If it is already running, open **http://127.0.0.1:8000**. To start or restart it, run:
 
 ```sh
-cd /Users/vasuberwal/NyayaLens/backend
+cd backend
 .venv/bin/alembic upgrade head
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
@@ -29,7 +29,7 @@ Keep that terminal open. Sign in using the local demo researcher account supplie
 The separate reviewer tool edits verification fields in the existing CSV without changing original clauses or hashes. Current audit: **300 records** (150 English / 150 Hindi), **32 candidates available and awaiting review**, **268 candidates not generated**, **300 PENDING**, and **0 human-verified candidates**. Missing candidates are labeled **“Candidate Not Generated — Meaning Preservation Not Assessed”**. The CSV retains **70 prior `NEEDS HUMAN REVIEW` decision fields** (32 rows with candidates and 38 without); all remain `PENDING` until a reviewer explicitly reviews the current candidate, so none count as completed decisions. Their comments, reviewer IDs, and timestamps are preserved as audit history. Launch the dashboard from a second terminal at the project root:
 
 ```sh
-cd /Users/vasuberwal/NyayaLens
+cd .
 backend/.venv/bin/python tools/human_review_dashboard.py
 ```
 
@@ -40,7 +40,7 @@ Open **http://127.0.0.1:8765**. The default queue shows the 32 candidate-availab
 From a new checkout, install the backend runtime dependencies (no ML models or Docker required), apply migrations, and start FastAPI:
 
 ```sh
-cd /Users/vasuberwal/NyayaLens/backend
+cd backend
 python3 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
 mkdir -p data
@@ -64,7 +64,7 @@ The local SQLite/Alembic setup provisions 300 numbered collection slots; these a
 Generate the Excel-compatible two-reviewer template (originals and hashes are checked; reviewer and adjudication fields remain blank):
 
 ```sh
-cd /Users/vasuberwal/NyayaLens
+cd .
 backend/.venv/bin/python -m ml.create_dual_reviewer_annotation_template
 ```
 
@@ -127,14 +127,14 @@ Local PDFs only; extraction does not fetch from the network. Review reuse terms 
 Run the resumable first batch and export the source-locked review report:
 
 ```sh
-cd /Users/vasuberwal/NyayaLens
+cd .
 python3 ml/process_candidate_batch.py --start 1 --size 100
 ```
 
 It writes `data/candidates/batches/batch_001_100_candidate_review.csv` and `.json`, plus `batch_001_100_new_candidate_import.csv` for newly generated rows that meet import metadata requirements. The processor never changes SQLite and only syncs already-existing candidates into the verification CSV while preserving reviewer fields. For Groq's direct connectivity probe, set the key and model in the launching shell:
 
 ```sh
-cd /Users/vasuberwal/NyayaLens
+cd .
 read -s "GROQ_API_KEY?Groq API key: "; export GROQ_API_KEY; printf '\n'
 export GROQ_MODEL='openai/gpt-oss-120b'
 python3 ml/groq_connectivity_test.py
